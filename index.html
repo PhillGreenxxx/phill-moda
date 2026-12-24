@@ -78,7 +78,7 @@ header .r{display:flex;align-items:center;gap:2px}header .r .btn{margin-right:8p
 .tip{position:absolute;left:50%;top:61%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 18px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;animation:tip .4s .9s var(--sp) both}.tip svg{width:18px;height:18px;stroke-width:2.6}.tip.go{animation:none;opacity:0;transition:opacity .25s}@keyframes tip{from{opacity:0;transform:translate(-50%,10px)}}
 .occ{--h:58px;position:absolute;left:2px;top:50%;transform:translateY(-50%);z-index:3;display:grid;width:60px;view-transition-name:okazje}.occ button,.occ .lens>div{position:relative;background:none;border:0;padding:0;height:var(--h);min-height:0;display:grid;justify-items:center;align-content:start;gap:1px;font-size:12px;line-height:1.2;transition:color .2s}.occ button{color:var(--soft)}.occ svg{width:40px;height:40px;padding:8px}.occ [aria-pressed=true]{color:var(--ink);font-weight:700}
 .occ .lens{inset:0;clip-path:circle(20px at 50% calc(20px + var(--i)*var(--h)))}
-.otab{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:3;width:44px;padding:13px 0 15px;border:0;border-radius:0 22px 22px 0;background:var(--tile);color:var(--ink);display:grid;justify-items:center;gap:9px;view-transition-name:okazje;transition:background-color .2s,color .2s,width .25s var(--out)}.otab svg{width:26px;height:26px}.otab span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:650;line-height:1}.otab i{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.otab:active{background:var(--ink);color:var(--bg);width:50px}
+.otab{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:3;width:44px;padding:13px 0 15px;border:0;border-radius:0 22px 22px 0;background:var(--tile);color:var(--ink);display:grid;justify-items:center;gap:9px;view-transition-name:okazje;transition:background-color .2s,color .2s,opacity .2s,width .25s var(--out)}.otab svg{width:26px;height:26px}.otab span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:650;line-height:1}.otab i{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.otab:active{background:var(--ink);color:var(--bg);width:50px}
 .tk{display:none}
 /* menu okazji: wysuwane z lewej */
 dialog.dro{width:min(84vw,360px);height:100dvh;max-width:none;max-height:none;margin:0 auto 0 0;border-radius:0 26px 26px 0;box-shadow:0 0 0 1px var(--line);padding:calc(14px + env(safe-area-inset-top)) 0 calc(14px + var(--safe));overflow:hidden;transform:translateX(-102%);opacity:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}dialog.dro[open]{transform:none;display:flex;flex-direction:column;gap:8px}dialog.dro::before{display:none}.dro *{touch-action:pan-y}dialog.dro:focus{outline:none}.dl button:focus-visible{outline-offset:-7px}.dl [aria-pressed=true]:focus-visible{outline-color:var(--bg)}
@@ -195,6 +195,18 @@ html[data-vt=dalej]::view-transition-old(root){animation:dl .2s ease-in both}htm
 /* przeglądarka bez płynnych przejść: motyw zmienia się łagodnie samymi kolorami */
 .tt,.tt *{transition:background-color .35s,color .35s,border-color .35s!important}
 
+/* ---------- PRZESUŃ CENĘ ---------- */
+.cen{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.cen .tot{transform-origin:50% 50%;transition:transform .42s var(--sp)}
+.cz{cursor:ew-resize;border-radius:14px;padding:0 6px}.cen.sam .cz{cursor:auto}.ct{display:flex;align-items:center;gap:1px;min-height:44px;margin:-4px 0;padding:0 10px 0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;justify-self:start;transition:opacity .2s}.ct.r{justify-self:end;padding:0 4px 0 10px}.ct svg{width:20px;height:20px;stroke-width:2.6}.ct:disabled{color:var(--soft);cursor:default;opacity:1}.ct:disabled svg{visibility:hidden}.cen.sam .ct,.cen.sam .cr{visibility:hidden}
+.ct:not(:disabled):active svg{transform:translateX(-4px)}.ct.r:not(:disabled):active svg{transform:translateX(4px)}.ct svg{transition:transform .25s var(--sp)}
+.cr{position:absolute;left:0;right:0;bottom:calc(100% - 8px);height:52px;opacity:0;pointer-events:none;cursor:ew-resize;transition:opacity .2s}.cr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cr text{fill:currentColor;stroke:none;font:600 13px Archivo,Arial,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums;transition:opacity .15s}
+.cg{position:absolute;left:-18px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 0 0 5px var(--bg);display:grid;place-items:center;transition:transform .4s var(--out)}.cg svg{width:22px;height:22px;stroke-width:3}
+.cl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .22s}.cm .cl{opacity:1}.cl>div{position:absolute;display:grid;font-size:14px;line-height:1.22;transform:translateY(-50%)}.cl .l{left:16px;text-align:left}.cl .r{right:16px;text-align:right}.cl b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.cl .l b{transform-origin:0 50%}.cl .r b{transform-origin:100% 50%}
+.k,.now,.tape{transition:opacity .2s}.cm .tape,.cm .otab,.cm .sv,.cm .arr{opacity:0;pointer-events:none}
+.cen.hint .tot{animation:cenh 1.5s ease-in-out}@keyframes cenh{0%,100%{transform:none}22%{transform:translateX(-14px)}58%{transform:translateX(14px)}80%{transform:translateX(-4px)}}
+@media(max-width:760px){.cm .k,.cm .now{opacity:0;pointer-events:none}.cm .cr{opacity:1;pointer-events:auto}.cm .cen .tot{transform:translateY(calc(-1*var(--up,90px))) scale(1.4)}}
+@media(min-width:761px){.cen{grid-template:"t" auto "s" auto/minmax(0,1fr);row-gap:10px}.cz{grid-area:t;justify-self:start;padding:0;margin-left:-2px}.cr{position:relative;inset:auto;grid-area:s;opacity:1;pointer-events:auto;margin-inline:-22px;height:64px}.ct{position:relative;z-index:1;grid-area:s;align-self:end;min-height:24px;margin:0 0 0 -5px;padding:0 8px 0 0}.ct.r{margin:0 -5px 0 0;padding:0 0 0 8px}.ct::after{content:"";position:absolute;inset:-4px 0 -10px}.cen .tot{white-space:nowrap}.cen.sam{grid-template:"t" auto/auto}.cen.sam .cr,.cen.sam .ct{display:none}.cl .l{left:calc(50% - min(47%,290px))}.cl .r{right:calc(50% - min(47%,290px))}}
+
 /* ---------- TELEFON ---------- */
 @media(max-width:760px){
 .lg{display:none}.band{padding-block:26px}
@@ -275,7 +287,7 @@ body[data-v=dzien] footer{display:none}body[data-v=dzien] :is(#bar,#hd,.dn) *{tr
 .bld{grid-template:"t s c" auto "o s c" minmax(0,1fr) "o k c" auto/minmax(200px,.85fr) minmax(450px,2.35fr) minmax(300px,1fr);column-gap:clamp(16px,2vw,40px);height:max(512px,calc(100svh - var(--hh) - 34px));max-height:1060px;padding:clamp(22px,2.6vw,44px) max(24px,calc((100vw - var(--wide))/2),3.4vw) 22px}
 .bld .t{grid-area:t}.bld h1{font-size:clamp(30px,2.72vw,max(46px,2.1vw));line-height:1.02;text-wrap:initial}.sc,#ctl{display:contents}.sv{grid-area:s;position:relative;inset:auto;justify-self:end;align-self:start}.stage{grid-area:s;position:relative;inset:auto;min-height:0}.k{grid-area:k;padding-top:6px}
 .occ{--h:54px;grid-area:o;position:relative;inset:auto;transform:none;width:max-content;align-self:center}.occ button,.occ .lens>div{grid-template-columns:auto auto;align-items:center;align-content:center;justify-content:start;gap:8px;padding:0 24px 0 9px;font-size:18px}.occ button:hover{color:var(--ink)}.occ [aria-pressed=true]{font-weight:600}.occ .lens{font-weight:600;clip-path:inset(calc(var(--i)*var(--h)) 0 calc((var(--n) - 1 - var(--i))*var(--h)) 0 round 99px)}
-.inf{grid-area:c;display:flex;flex-direction:column;gap:14px;min-height:0}.inf .now{order:1;font-size:19px;border-bottom:1px solid var(--line);padding-bottom:12px;min-height:46px}.inf .now .link{margin-right:auto;font-weight:650}.inf #set{order:2;margin-top:-12px;overflow-y:auto;scrollbar-width:thin;min-height:0;margin-right:-10px;padding-right:10px}.inf .tot{order:3;margin-top:auto;font-size:54px}.inf .two-b{order:4}.inf .two-b .btn{flex:1 1 auto;padding-inline:9px;white-space:nowrap}.mir .hist{grid-area:o;align-self:end;max-height:100%;overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}.mir .mirror{grid-area:s;position:relative;inset:auto;min-height:0}.mir .inf .alts{order:0;flex:1 1 auto}.mir .inf .now{order:1;border-bottom:0;border-top:1px solid var(--line);padding:12px 0 0}.mir .inf .tot{margin-top:0}@media(min-width:1700px){.mir .alts{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.mir .al{height:128px}.hs{width:92px;height:123px}}.mir .t{position:relative;z-index:1;white-space:nowrap;align-self:start}.mir.np .mirror{grid-column:2/-1}.inf .item{grid-template-columns:56px minmax(0,1fr) auto;padding:9px 0}.inf .th{height:68px;padding:6px}
+.inf{grid-area:c;display:flex;flex-direction:column;gap:14px;min-height:0}.inf .now{order:1;font-size:19px;border-bottom:1px solid var(--line);padding-bottom:12px;min-height:46px}.inf .now .link{margin-right:auto;font-weight:650}.inf #set{order:2;margin-top:-12px;overflow-y:auto;scrollbar-width:thin;min-height:0;margin-right:-10px;padding-right:10px}.inf .tot{font-size:54px}.inf>.tot,.inf .cen{order:3;margin-top:auto}.inf .two-b{order:4}.inf .two-b .btn{flex:1 1 auto;padding-inline:9px;white-space:nowrap}.mir .hist{grid-area:o;align-self:end;max-height:100%;overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}.mir .mirror{grid-area:s;position:relative;inset:auto;min-height:0}.mir .inf .alts{order:0;flex:1 1 auto}.mir .inf .now{order:1;border-bottom:0;border-top:1px solid var(--line);padding:12px 0 0}.mir .inf .tot{margin-top:0}@media(min-width:1700px){.mir .alts{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.mir .al{height:128px}.hs{width:92px;height:123px}}.mir .t{position:relative;z-index:1;white-space:nowrap;align-self:start}.mir.np .mirror{grid-column:2/-1}.inf .item{grid-template-columns:56px minmax(0,1fr) auto;padding:9px 0}.inf .th{height:68px;padding:6px}
 }
 /* ---------- ZAINSTALOWANA APLIKACJA ---------- */
 @media(display-mode:standalone){:root{--top:env(safe-area-inset-top)}.strip{display:block!important;position:sticky;top:0;z-index:7;background:#000;padding:0 16px;height:var(--top);font-size:0}header{top:var(--top)}.mir{scroll-margin-top:calc(var(--hh) + var(--top))}body{overscroll-behavior-y:contain}header,#nav,#bar,.slots,.chips,.occ,.seg{user-select:none;-webkit-user-select:none}
@@ -375,6 +387,8 @@ const paint=()=>$$('canvas.cv:not([data-ok])').forEach(c=>eye?eye.observe(c):put
 const paintNow=()=>$$('canvas.cv:not([data-ok])').forEach(c=>{const b=c.getBoundingClientRect();if(b.top<innerHeight+40&&b.bottom>-40&&b.left<innerWidth+40&&b.right>-40)put1(c)});
 
 // ---------- MIEJSCA W ZESTAWIE I OKAZJE ----------
+// kolory spokojne pasują do wszystkiego. PAR to mocne kolory, które dobrze wyglądają razem
+const NEU=['biały','czarny','szary','kremowy','beżowy','brązowy','granatowy'],PAR=['różowy+bordowy','niebieski+czerwony','zielony+różowy','niebieski+różowy','niebieski+bordowy'];
 const SL={outer:'Okrycie',mid:'Bluza',top:'Góra',dress:'Sukienka',bottom:'Dół',shoes:'Buty',bag:'Torebka',head:'Dodatki'},PIN={outer:[106,190],mid:[232,180],top:[200,140],dress:[200,320],bottom:[152,400],shoes:[142,580],bag:[298,344],head:[200,0]};
 const OC={codzien:'Na co dzień',impreza:'Impreza',koncert:'Koncert',gory:'Góry',konie:'Jeździectwo'};
 const CAT=['Sukienki','Ubrania','Buty','Torebki','Dodatki'],ORD=['XS','S','M','L','XL','XXL'],oi=s=>ORD.indexOf(s)<0?99:ORD.indexOf(s),so=(a,b)=>oi(a)-oi(b)||a-b||0;
@@ -397,7 +411,8 @@ const F0=()=>({brand:[],cn:[],size:[],max:1200});
 let S={view:'sklep',id:null,g:'ona',cat:'Wszystko',t:'',bp:'',occ:'codzien',tab:'dostawa',q:'',sort:'',n:24,F:F0(),look:{},inc:{},slot:'top',up:'top',size:{},on:false,ok:false,next:'',addr:{},cart:ls('cart',[]).filter(i=>by(i.id)),fav:ls('fav',[]).filter(by),sets:ls('sets',[]).filter(z=>z.ids?.length&&z.ids.every(by)),prof:ls('prof',{})},photo=null;
 
 // ---------- ZESTAW ----------
-const cand=k=>{const a=mine().filter(p=>p.k===k),b=a.filter(p=>p.occ.includes(S.occ));return b.length?b:a};
+// listę rzeczy na daną okazję liczymy raz i pamiętamy, bo przy tysiącu produktów pytamy o nią przy każdym ruchu
+let stan=0;const CD=new Map,cand=k=>{const v=P.length+'.'+stan;if(CD.v!==v){CD.clear();CD.v=v}const z=S.g+S.occ+k;let l=CD.get(z);if(!l){const a=mine().filter(p=>p.k===k),b=a.filter(p=>p.occ.includes(S.occ));CD.set(z,l=b.length?b:a)}return l};
 const slots=()=>Object.keys(SL).filter(k=>cand(k).length);
 const base=()=>{S.look={};S.inc={};for(const k of slots())S.look[k]=cand(k)[0].id;const d=S.g==='ona'&&S.occ==='impreza'&&S.look.dress,on=d?['dress','shoes']:['top','bottom','shoes',...(['konie','koncert'].includes(S.occ)?['outer']:[])];for(const k of on)if(S.look[k])S.inc[k]=true;if(!Object.values(S.inc).some(Boolean))for(const k of slots())inc(k,true);const u=['outer','mid','top','dress','head','bag'].filter(k=>S.look[k]);S.up=S.slot=d?'dress':u.find(k=>S.inc[k])||(S.look.top?'top':u[0])||'top'};
 const inc=(k,v)=>{S.inc[k]=v;if(v&&k==='dress')S.inc.top=S.inc.bottom=S.inc.mid=false;if(v&&(k==='top'||k==='bottom'||k==='mid'))S.inc.dress=false};
@@ -418,11 +433,11 @@ const YES='<svg class="y" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13L
 const lens=h=>`<div class="lens" aria-hidden="true">${h}</div>`;
 const seg=(a,l,i,n)=>`<div class="seg" role="group" aria-label="${n}" style="--n:${l.length};--i:${i}">${l.map(([k,t],j)=>`<button type="button" data-a="${a}" data-v="${k}" aria-pressed="${i===j}">${t}</button>`).join('')}${lens(l.map(([,t])=>`<span>${t}</span>`).join(''))}</div>`;
 const ctl=()=>{const ks=slots();return `<div class="k"><div class="slots" data-k="${ks}" style="--n:${ks.length};--i:${Math.max(0,ks.indexOf(S.slot))}">${ks.map(k=>`<div class="slot ${S.slot===k?'on':''}"><button class="tg" data-a="inc" data-v="${k}" aria-pressed="${!!S.inc[k]}" aria-label="${S.inc[k]?'Zdejmij':'Dodaj'}: ${SL[k]}">${YES+NO}</button><button class="ic" data-a="slot" data-v="${k}" aria-pressed="${S.slot===k}" aria-label="${SL[k]}" title="${SL[k]}">${ln(IC[k])}</button></div>`).join('')}${lens(ks.map(k=>`<span>${ln(IC[k])}</span>`).join(''))}</div></div>
-${S.view==='stylizacja'?`<div class="inf"><div class="alts" id="alts" role="group" aria-label="Inne rzeczy z tej kategorii"></div><p class="now" id="now" aria-live="polite">${now()}</p><p class="tot" id="tot">${zl(total())}</p><div class="row two-b" id="cta">${cta()}</div></div>`:`<div class="inf"><p class="now" id="now" aria-live="polite">${now()}</p><p class="tot" id="tot">${zl(total())}</p><div class="row two-b"><button class="btn" id="see" data-a="see" ${worn().length?'':'disabled'}>Zobacz na sobie</button><button class="btn alt" data-a="all">Do koszyka</button></div>${wide.matches?'<div id="set"></div>':''}</div>`}`};
+${S.view==='stylizacja'?`<div class="inf"><div class="alts" id="alts" role="group" aria-label="Inne rzeczy z tej kategorii"></div><p class="now" id="now" aria-live="polite">${now()}</p><p class="tot" id="tot">${zl(total())}</p><div class="row two-b" id="cta">${cta()}</div></div>`:`<div class="inf"><p class="now" id="now" aria-live="polite">${now()}</p>${Cena.html()}<div class="row two-b"><button class="btn" id="see" data-a="see" ${worn().length?'':'disabled'}>Zobacz na sobie</button><button class="btn alt" data-a="all">Do koszyka</button></div>${wide.matches?'<div id="set"></div>':''}</div>`}`};
 // cena przelicza się płynnie, zamiast przeskakiwać
-let shownP=null,pr=0;const count=v=>{const t=$('#tot');if(!t)return;cancelAnimationFrame(pr);const a=shownP??v,t0=performance.now();if(a===v||calm.matches){shownP=v;t.textContent=zl(v);return}const f=n=>{const q=Math.min(1,Math.max(0,n-t0)/480),e=1-(1-q)**3;shownP=q<1?a+(v-a)*e:v;t.textContent=zl(q<1?Math.round(shownP):v);if(q<1)pr=requestAnimationFrame(f)};pr=requestAnimationFrame(f)};
+let shownP=null,pr=0;const count=v=>{const t=$('#tot');if(!t)return;cancelAnimationFrame(pr);const a=shownP??v,t0=performance.now();if(a===v||calm.matches){shownP=v;t.textContent=zl(v);return}const f=n=>{const q=Math.min(1,Math.max(0,n-t0)/Cena.ms),e=1-(1-q)**3;shownP=q<1?a+(v-a)*e:v;t.textContent=zl(q<1?Math.round(shownP):v);if(q<1)pr=requestAnimationFrame(f)};pr=requestAnimationFrame(f)};
 // po zmianie poprawiamy tylko to, co się zmieniło. Strona się nie przerysowuje, więc nic nie miga
-let dirty=false;const settled=()=>{const x=$('#rest');if(!dirty)return;dirty=false;if(!x)return;const f=x.contains(document.activeElement)?document.activeElement.dataset:null;x.innerHTML=rest();paint();if(f?.a)x.querySelector(`[data-a="${f.a}"][data-v="${CSS.escape(f.v||'')}"]`)?.focus({preventScroll:true})};
+let dirty=false;const settled=()=>{const x=$('#rest');if(!dirty)return;dirty=false;Cena.sync();if(!x)return;const f=x.contains(document.activeElement)?document.activeElement.dataset:null;x.innerHTML=rest();paint();if(f?.a)x.querySelector(`[data-a="${f.a}"][data-v="${CSS.escape(f.v||'')}"]`)?.focus({preventScroll:true})};
 // komputer: lista wybranych rzeczy obok sceny. Podmieniamy tylko ten wiersz, który się zmienił
 const setSync=()=>{const b=$('#set');if(!b)return;const l=worn().map(setRow);if(!l.length){b.innerHTML='<p class="note" style="padding-top:14px">Zestaw jest pusty. Dodaj coś plusem.</p>';return}if(!b.querySelector('.item'))b.innerHTML='';const had=b.children.length;[...b.children].slice(l.length).forEach(x=>x.remove());l.forEach((h,i)=>{const o=b.children[i];if(o?._h===h)return;const t=document.createElement('template');t.innerHTML=h;const n=t.content.firstElementChild;n._h=h;o?o.replaceWith(n):b.append(n);n.querySelectorAll('canvas').forEach(put1);if(had)n.classList.add('sw1')})};
 const ui=()=>{const c=$('#ctl');if(!c?.firstChild)return;const ks=slots(),s=c.querySelector('.slots');
@@ -453,7 +468,7 @@ el.className='stage';el.id='stage';el.setAttribute('role','group');el.setAttribu
 tp.className='tape';tp.tabIndex=0;tp.setAttribute('role','slider');tc.setAttribute('aria-hidden','true');tp.append(tc);el.append(tp);
 for(const d of [-1,1])el.insertAdjacentHTML('beforeend',`<button class="arr ${d<0?'l':'r'}" data-a="step" data-v="${d}" tabindex="-1" aria-hidden="true">${ln(d<0?'M19 7L10 16L19 25':'M13 7L22 16L13 25')}</button>`);
 
-let W=0,H=0,D=1,live=false,raf=0,last=0,drag=null,hov=null,hs=[],gone=[],vis=1,warmed=0,shown='',mode='light',L=LIGHT.light,skip=false,lite=false;
+let W=0,H=0,D=1,live=false,raf=0,last=0,drag=null,hov=null,hs=[],gone=[],vis=1,warmed=0,shown='',mode='light',L=LIGHT.light,skip=false,lite=false,solo=false;
 const cur={u:null,b:null,f:null,x:null};
 let T={k:1,y0:HI,oy:0};               // kamera docelowa
 const cam={k:1,y0:HI,oy:0},ez={ov:0,side:1,bag:0}; // kamera i płynne przełączniki w tej chwili
@@ -554,10 +569,10 @@ const tick=t=>{raf=0;if(!el.isConnected){live=false;return}const dt=last?clamp(t
 for(const r of rows){if(r.wait>0){r.wait-=dt;on=true;if(r.wait>0)continue}
 if(r.go){const s=dt/1000,x=r.f-r.to,B=r.v+r.w*x,e=Math.exp(-r.w*s);r.f=r.to+(x+B*s)*e;r.v=(r.v-r.w*B*s)*e;if(Math.abs(r.f-r.to)<.0005&&Math.abs(r.v)<.012){r.f=r.to;r.v=0;r.go=false;r.w=13.5;r.in=null;if(r.out)r.dead=true}else on=true}
 if(sway(r,dt))on=true;if(go1(r,'pr',r.pt,75,dt))on=true;
-if(r.hold){if(r.next.a>.97)r.dead=true;on=true}else if(go1(r,'a',r.ta,r.tau,dt))on=true;if(go1(r,'x',r.tx,95,dt))on=true;if(go1(r,'y',r.ty,95,dt))on=true;if(go1(r,'fan',1,110,dt))on=true}
+if(r.hold){let n=r.next;while(n.hold)n=n.next;if(n.a>.97||n!==cur[n.z])r.dead=true;on=true}else if(go1(r,'a',r.ta,r.tau,dt))on=true;if(go1(r,'x',r.tx,95,dt))on=true;if(go1(r,'y',r.ty,95,dt))on=true;if(go1(r,'fan',1,110,dt))on=true}
 gone=gone.filter(r=>{const k=!r.dead&&r.a>.01;if(!k)pend=join(pend,span(r));return k}).slice(-9);
 const b=midNow('b'),x=cur.x,A=act();if(A!==TM.r){if(TM.r&&A&&TM.r.slot!==A.slot)TM.a=0;TM.r=A}if(go1(TM,'a',1,90,dt))on=true;
-for(const [o,k,to,tau] of [[ez,'ov',b&&SLIM.includes(b.t)?1:0,70],[ez,'side',x?0:1,90],[ez,'bag',x?.slot==='bag'?1:0,110],[cam,'k',T.k,110],[cam,'y0',T.y0,110],[cam,'oy',T.oy,110]]){if(o[k]!==to)glob=true;if(go1(o,k,to,tau,dt))on=true}
+for(const [o,k,to,tau] of [[ez,'ov',b&&SLIM.includes(b.t)?1:0,70],[ez,'side',x||solo?0:1,90],[ez,'bag',x?.slot==='bag'?1:0,110],[cam,'k',T.k,110],[cam,'y0',T.y0,110],[cam,'oy',T.oy,110]]){if(o[k]!==to)glob=true;if(go1(o,k,to,tau,dt))on=true}
 for(const h of hs)if(go1(h,'v',!drag&&hov&&hov.r===h.r&&hov.q===h.q?1:0,60,dt))on=true;hs=hs.filter(h=>h.v>0||hov&&hov.r===h.r&&hov.q===h.q);
 live=on;let bd=null;if(on&&!glob){bd=pend;for(const r of rows)if(busy(r))bd=join(bd,span(r))}pend=null;paintAll(on&&bd);if(!on)for(const r of rows)r.bd=null;if(on)raf=requestAnimationFrame(tick);else calmDown()};
 const run=()=>{if(!raf&&el.isConnected){if(!live){last=0;for(const z of ZS)if(cur[z])cur[z].pf=cur[z].f}live=true;raf=requestAnimationFrame(tick)}wakeN()}; // live od razu: lista pod sceną odświeży się po ruchu, a nie w jego trakcie
@@ -570,21 +585,23 @@ const calmDown=()=>{pace();if(low)setTimeout(coarse,500);let re=blank;for(const 
 const q=plan(),id=++warmed,idle=window.requestIdleCallback||(f=>setTimeout(f,40)),next=()=>{if(id!==warmed||live||!el.isConnected)return;let x;while((x=q.shift())&&(SP.has(key(...x))||x[1].img&&!pic(x[1])||x[2]?.img&&!pic(x[2])));if(!x)return;make(key(...x),...x);idle(next)};idle(next)};
 // co przygotować na zapas: sąsiadów w rzędach, potem inne kategorie, potem inne okazje. Dzięki temu nic nie zacina się przy pierwszym ruchu
 const plan=()=>{const o=[],rows=ZS.map(z=>cur[z]).filter(Boolean),un=lining('outer'),fit1=(slot,p)=>slot==='outer'?under({un},p):null;
-for(let d=1;d<8;d++)for(const r of rows)for(const s of [1,-1])o.push([r.slot,r.l[wrap(r.to+s*d,r.l.length)],under(r,r.l[wrap(r.to+s*d,r.l.length)])]);
+for(let d=1;d<8;d++){if(d===3)for(const p of Cena.blisko())if(rows.some(r=>r.slot===p.k))o.push([p.k,p,fit1(p.k,p)]);for(const r of rows)for(const s of [1,-1])o.push([r.slot,r.l[wrap(r.to+s*d,r.l.length)],under(r,r.l[wrap(r.to+s*d,r.l.length)])])}
 for(const s of slots())if(!rows.some(r=>r.slot===s)){const l=lst(s),i=Math.max(0,l.findIndex(p=>p.id===S.look[s]));for(const d of vis>1?[0,1,-1,2,-2,3,-3]:[0,1,-1])o.push([s,l[wrap(i+d,l.length)],fit1(s,l[wrap(i+d,l.length)])])}
 const b={occ:S.occ,look:S.look,inc:S.inc,up:S.up,slot:S.slot};for(const x of Object.keys(OC))if(x!==b.occ){S.occ=x;base();const u=lining('outer');for(const s of [S.up,S.up==='dress'?null:'bottom','shoes']){if(!s)continue;const l=lst(s),i=Math.max(0,l.findIndex(p=>p.id===S.look[s]));for(const d of vis>1?[0,1,-1,2,-2,3,-3]:[0,1,-1]){const p=l[wrap(i+d,l.length)];if(p)o.push([s,p,s==='outer'?under({un:u},p):null])}}}Object.assign(S,b);return o};
 
 // ----- rzędy -----
 let seq=0;const fresh=(z,slot,l,i)=>({n:++seq,z,slot,l,f:i,to:i,v:0,w:13.5,go:false,a:0,ta:1,tau:70,x:0,tx:0,y:0,ty:0,fan:1,wait:0,th:0,tv:0,vs:0,pf:null,pr:0,pt:0});
 const want=()=>{const dr=S.inc.dress&&by(S.look.dress),u=S.up;return{u,b:u==='dress'||u==='outer'&&dr?null:'bottom',f:'shoes',x:S.slot==='bag'||S.slot==='head'?S.slot:null}};
-const sync=how=>{const w=want(),ou=cur.u;let n=0;
+const sync=how=>{const ce=how==='cena+'?1:how==='cena-'?-1:0;if(ce)how='cat';const w=want(),ou=cur.u;let n=0;
 // kierunek: kategoria z prawej wjeżdża z prawej, nowa okazja zawsze z prawej
-const turn=how==='cat'&&ou&&w.u!==ou.slot?Math.sign(ORDER.indexOf(w.u)-ORDER.indexOf(ou.slot))||1:1;
+const turn=ce||(how==='cat'&&ou&&w.u!==ou.slot?Math.sign(ORDER.indexOf(w.u)-ORDER.indexOf(ou.slot))||1:1);
 for(const z of ZS){const k=w[z]&&by(S.look[w[z]])?w[z]:null,r=cur[z],un=k?lining(k):null,sig=k+S.g+S.occ+(un?.id||'');
-if(r&&k&&r.sig===sig&&r.slot===k){const i=r.l.findIndex(p=>p.id===S.look[k]);if(i>=0){const m=r.l.length,b=r.to-wrap(r.to,m)+i,to=[b,b-m,b+m].sort((x,y)=>Math.abs(x-r.to)-Math.abs(y-r.to))[0];if(to!==r.to&&!(drag&&drag.r===r)){r.to=to;r.go=true}continue}}
+if(r&&k&&r.sig===sig&&r.slot===k){const i=r.l.findIndex(p=>p.id===S.look[k]);if(i>=0){const m=r.l.length,b=r.to-wrap(r.to,m)+i,to=[b,b-m,b+m].sort((x,y)=>Math.abs(x-r.to)-Math.abs(y-r.to))[0];
+// przy zmianie ceny droższe wjeżdża z prawej, tańsze z lewej, i to od razu, bez przewijania całego rzędu
+if(!ce||Math.abs(to-r.to)<=(solo?0:2)){if(to!==r.to&&!(drag&&drag.r===r)){r.to=to;r.go=true}continue}}}
 if(!r&&!k)continue;
 if(drag&&drag.r===r)drag=null;
-const l=k?lst(k):null,same=!!(r&&k&&r.slot===k&&how==='cat'&&r.l.length===l.length&&r.l.every((p,i)=>p===l[i])),o=cur[z]=k?fresh(z,k,l,Math.max(0,l.findIndex(p=>p.id===S.look[k]))):null;
+const l=k?lst(k):null,same=!!(r&&k&&r.slot===k&&how==='cat'&&(!ce||r.l[wrap(r.to,r.l.length)].id===S.look[k])&&r.l.length===l.length&&r.l.every((p,i)=>p===l[i])),o=cur[z]=k?fresh(z,k,l,Math.max(0,l.findIndex(p=>p.id===S.look[k]))):null;
 if(o){o.sig=sig;o.un=un}if(r)r.pt=0;
 if(same){ // ta sama karuzela, zmieniło się tylko to, co pod kurtką
 const m=l.length,b=r.to-wrap(r.to,m)+o.to;o.to=[b,b-m,b+m].sort((x,y)=>Math.abs(x-r.to)-Math.abs(y-r.to))[0];o.f=r.f;o.v=r.v;o.go=o.to!==o.f;o.tau=60;o.th=r.th;o.tv=r.tv;o.vs=r.vs;o.pf=r.pf;r.hold=true;r.next=o;gone.push(r)}
@@ -653,10 +670,96 @@ quick(){skip=true},
 // gdzie na ekranie jest rzecz z danego rzędu
 box(slot){const r=ZS.map(z=>cur[z]).find(r=>r&&r.slot===slot);if(!r)return null;const p=r.l[wrap(r.to,r.l.length)],m=pose(slot,p),a=area(slot==='bag'?shelf(p):p);return{p,x:W/2+(a[0]+m.bx-200)*m.z*T.k,y:T.oy+(m.oy+(a[1]+m.by-m.oy)*m.z-T.y0)*T.k,w:a[2]*m.z*T.k,h:a[3]*m.z*T.k}},
 figure(){const b=el.getBoundingClientRect();return{left:b.left+W/2-140*T.k,top:b.top+T.oy-(T.y0+30)*T.k,width:280*T.k,height:640*T.k}},
+// na czas przesuwania ceny zostaje sam zestaw, bez sąsiadów
+solo(v){if(solo===v)return;solo=v;if(el.isConnected)run()},
+y:u=>T.oy+(u-T.y0)*T.k,
 hide(slot,v){for(const z of ZS)if(cur[z]&&cur[z].slot===slot)cur[z].hid=v;live=false;paintAll();run()},
 theme(m){mode=m;L=LIGHT[m];if(el.isConnected)paintAll()},
 photo(id){delete MK[id];if(el.isConnected){live=false;run()}},
 get info(){return{live,gone:gone.length,vis,rows:ZS.map(z=>cur[z]&&[cur[z].slot,cur[z].f,cur[z].to,cur[z].a,cur[z].l[wrap(cur[z].to,cur[z].l.length)].id,cur[z].th,cur[z].pr]),k:cam.k,y0:cam.y0,oy:cam.oy}},reset(){SP.clear();live=false;TM.sig='';paintAll()}}})();
+
+// ---------- PRZESUŃ CENĘ ----------
+// Ciągniesz cenę w lewo albo w prawo, a zestaw sam zmienia się na tańszy albo droższy i dalej do siebie pasuje.
+// Drabina to gotowe zestawy od najtańszego do najdroższego. Twój zestaw jest jednym ze szczebli, więc zawsze można do niego wrócić
+const Cena=(()=>{
+const PAD=22,OK2=[...PAR,'zielony+bordowy'];
+// 0 = na szlak, 4 = na bal. Sportowe z eleganckim się gryzie, tak samo dwa mocne kolory, które do siebie nie pasują
+const EL={hike:0,sneak:1,boots:2,heels:4,cargo:0,shorts:1,breech:1,jeans:2,pants:2.5,skirt:3,skirl:3,dress:3,tee:2,shirt:3,hood:1,knit:2.5,shell:0,deni:2,jack:2,blaz:3,coat:3,cross:2.5,tote:2.5,glass:2,beanie:1.5};
+const el=p=>(/techniczn|sportow|biegow|polar|trekking/i.test(p.n)?0:EL[p.t]??2)+(/wieczor/i.test(p.n)?1:/satyn/i.test(p.n)?.5:0),moc=p=>!NEU.includes(p.cn);
+const gryz=(a,b)=>{const d=Math.abs(el(a)-el(b));return(d>=3?d-1.5:0)+(el(a)+el(b)>0&&moc(a)&&moc(b)&&a.cn!==b.cn&&!OK2.includes(a.cn+'+'+b.cn)&&!OK2.includes(b.cn+'+'+a.cn)?1.5:0)};
+// jak bardzo nowa rzecz różni się od tej, którą wybrano: najpierw szukamy tego samego kroju i koloru
+const ROD={jeans:1,pants:1,cargo:1,breech:1,shorts:1,skirt:2,skirl:2,tee:3,shirt:4,hood:5,knit:5,jack:6,deni:6,shell:6,blaz:7,coat:7,sneak:8,hike:8,boots:9,heels:10};
+const inny=(q,p)=>q===p?0:(q.t===p.t?0:ROD[q.t]&&ROD[q.t]===ROD[p.t]?.35:.8)+(q.cn===p.cn?0:moc(q)||moc(p)?.55:.25)+(p.occ.includes(S.occ)&&!q.occ.includes(S.occ)?.7:0);
+const suma=l=>l.reduce((a,p)=>a+p.p,0),zgrzyt=l=>l.reduce((a,p,i)=>a+l.slice(i+1).reduce((b,q)=>b+gryz(p,q),0),0);
+
+let D=[],G0='',W=0,d=null,koniec=0,zam=0,last=null,ms=480;
+const klucz=l=>S.g+S.occ+l.map(p=>p.id).join();
+// długi rząd: z każdego przedziału ceny zostaje rzecz najbardziej podobna, więc liczenie jest szybkie także przy tysiącu ubrań
+const wybor=(l,p)=>{if(l.length<=14)return l;const s=[...l].sort((a,b)=>a.p-b.p),o=new Set([p,s[0],s[s.length-1]]);for(let i=0;i<14;i++){const c=s.slice(i*s.length/14|0,(i+1)*s.length/14|0);if(c.length)o.add(c.reduce((m,q)=>inny(q,p)<inny(m,p)?q:m))}return[...o]};
+// wszystkie zestawy, ale na każdym poziomie ceny tylko kilka najbardziej podobnych do obecnego
+const zestawy=(w,max)=>{let B=[{s:0,c:0,g:0,l:[]}];for(const p of w){const N=new Map,L=wybor(lst(p.k),p).map(q=>[q,inny(q,p)]);for(const z of B)for(const [q,ko] of L){const s=z.s+q.p,c=z.c+ko,k=Math.round(s/10),b=N.get(k);if(b&&b.length>5&&c>=b[5].c)continue;let g=z.g;for(const o of z.l)g+=gryz(q,o);if(g>max+.01)continue;const n={s,g,c,l:[...z.l,q]};if(!b){N.set(k,[n]);continue}let i=b.length;while(i&&b[i-1].c>c)i--;b.splice(i,0,n);if(b.length>6)b.pop()}B=[...N.values()].flat()}return B};
+const zbuduj=()=>{const w=worn();if(!w.length)return[];const s0=suma(w),tu={s:s0,c:0,l:w},A=zestawy(w,zgrzyt(w)),kr=clamp(s0*.04,10,60),rozne=(a,b)=>a.l.reduce((n,p,i)=>n+(p!==b.l[i]),0);
+const idz=z=>{const o=[];let p=tu;for(let n=0;n<60;n++){const c=A.map(a=>[z*(a.s-p.s),a]).filter(a=>a[0]>0);if(!c.length)break;let l=c.filter(a=>a[0]>=kr*.55);
+if(l.length){const m=Math.min(...l.map(a=>a[0]));l=l.filter(a=>a[0]<=Math.max(m+kr*.7,kr*2))}else{const m=Math.max(...c.map(a=>a[0]));l=c.filter(a=>a[0]===m)}
+const oc=a=>a[1].c+.7*rozne(a[1],p)+.5*Math.abs(a[0]-kr)/kr;p=l.reduce((m,a)=>oc(a)<oc(m)?a:m)[1];o.push(p)}return o};
+return[...idz(-1).reverse(),tu,...idz(1)]};
+// który szczebel to obecny zestaw. Gdy ktoś zmienił coś palcem w karuzeli, drabina powstaje od nowa
+const gdzie=()=>{const k=klucz(worn()),f=()=>D.findIndex(z=>z.k===k);let i=G0===S.g+S.occ?f():-1;if(i<0){G0=S.g+S.occ;D=zbuduj();for(const z of D)z.k=klucz(z.l);i=f()}return i};
+const widac=k=>k===S.up||k==='shoes'||k==='bottom'&&S.up!=='dress';
+const ustaw=i=>{const z=D[i];if(!z)return;const drozej=z.s>=total();for(const p of z.l)if(S.look[p.k]!==p.id){S.look[p.k]=p.id;if(!last||widac(p.k)||!widac(last))last=p.k}again(drozej?'cena+':'cena-')};
+// po zmianie na dole widać nazwę i cenę tej rzeczy, która się zmieniła
+const wskaz=()=>{if(!last)return;const k=last;last=null;if(widac(k)||['bag','head'].includes(k)&&S.inc[k]){if(k!==S.slot){look(k);again('cat')}}};
+
+// ----- linijka -----
+const lo=()=>D[0].s,hi=()=>D[D.length-1].s,X=v=>PAD+(v-lo())/Math.max(1,hi()-lo())*(W-2*PAD),V=x=>lo()+(x-PAD)/Math.max(1,W-2*PAD)*(hi()-lo());
+const linijka=()=>{const e=$('#cen .cr');if(!e||D.length<2)return;W=e.clientWidth;const r=hi()-lo(),big=[20,50,100,200,250,500,1000,2000,5000].find(b=>r/b<=(W>420?7:5))||1e4,sm=big/(big===20||big===200||big===2000||big===1000?4:5),y=20;
+let s=`<path d="M${PAD} ${y}H${W-PAD}" stroke-width="1.5"/>`;for(let v=Math.ceil(lo()/sm)*sm;v<=hi();v+=sm){const m=Math.abs(v/big-Math.round(v/big))<.001,x=X(v).toFixed(1);s+=`<path d="M${x} ${y}v${m?15:8}" stroke-width="${m?2:1.2}"/>`;if(m&&(small.matches||x>PAD+82&&x<W-PAD-82))s+=`<text x="${x}" y="${y+(small.matches?31:37)}" data-x="${x}">${v}</text>`}
+e.firstChild.innerHTML=s;e._s=lo()+'-'+hi()+'-'+W};
+const galka=(x,plynnie)=>{const g=$('#cen .cg');if(!g)return;g.style.transition=plynnie&&!calm.matches?'':'none';g.style.transform=`translateX(${x}px)`;$$('#cen text').forEach(t=>t.style.opacity=clamp((Math.abs(t.dataset.x-x)-20)/16,0,1))};
+const opis=i=>{const c=$('#cen');if(!c)return;const a=c.querySelectorAll('.ct'),z=c.querySelector('.cz'),n=D.length;c.classList.toggle('sam',n<2);
+// napis podmieniamy tylko wtedy, gdy jest inny: Safari gubi stuknięcie, jeśli tekst pod palcem zmieni się w jego trakcie
+const pisz=(e,t)=>{if(e.textContent!==t)e.textContent=t};a[0].disabled=i<=0;a[1].disabled=i>=n-1;pisz(a[0].lastChild,n>1&&i<=0?'Najtaniej':'Taniej');pisz(a[1].firstChild,n>1&&i>=n-1?'Najdrożej':'Drożej');
+if(n<2){for(const k of ['role','tabindex','aria-valuenow','aria-valuemin','aria-valuemax','aria-valuetext','aria-label'])z.removeAttribute(k);return}
+const w=D[i],A={role:'slider',tabindex:0,'aria-label':'Cena zestawu. Strzałka w lewo to taniej, w prawo drożej','aria-valuemin':lo(),'aria-valuemax':hi(),'aria-valuenow':w.s,'aria-valuetext':`${zl(w.s)}: ${w.l.map(p=>p.n).join(', ')}`};for(const k in A)if(z.getAttribute(k)!==String(A[k]))z.setAttribute(k,A[k])};
+// odświeżenie po każdej zmianie, ale dopiero gdy karuzela stoi
+let kol=0;const wolne=window.requestIdleCallback||(f=>setTimeout(f,60)),sync=()=>{const n=++kol;wolne(()=>{if(n===kol)teraz()},{timeout:500})};
+const teraz=()=>{kol++;const e=$('#cen');if(!e||d?.on)return;const i=gdzie();opis(i);if(D.length<2)return;const c=e.querySelector('.cr');if(c._s!==lo()+'-'+hi()+'-'+c.clientWidth){linijka();galka(X(D[i].s))}else galka(X(D[i].s),true)};
+
+// ----- podpisy przy ubraniach -----
+const LY={head:18,top:128,mid:150,outer:206,dress:262,bag:336,bottom:404,shoes:574},cl=document.createElement('div');cl.className='cl';cl.setAttribute('aria-hidden','true');
+const podpisy=()=>{const l=worn().sort((a,b)=>LY[a.k]-LY[b.k]);if(cl.children.length!==l.length)cl.innerHTML=l.map(()=>'<div><span></span><b></b></div>').join('');
+l.forEach((p,i)=>{const e=cl.children[i],n=p.n.split(' ')[0],c=zl(p.p);e.className=i%2?'l':'r';e.style.top=Stage.y(LY[p.k])+'px';if(e._p===p.id)return;const byl=e._p;e._p=p.id;e.firstChild.textContent=n;e.lastChild.textContent=c;if(byl&&!calm.matches)e.lastChild.animate([{transform:'scale(1.28)'},{transform:'none'}],{duration:260,easing:'ease-out'})})};
+
+// ----- przesuwanie -----
+const tryb=v=>{clearTimeout(zam);const b=$('.bld'),c=$('#cen');if(!b||!c)return;if(v){if(b.classList.contains('cm'))return;if(['bag','head'].includes(S.slot)){look(S.up);again('cat')}
+const k=$('.k');c.style.setProperty('--up',Math.max(0,c.getBoundingClientRect().top-k.getBoundingClientRect().top)+'px');for(const e of cl.children)e._p=0;podpisy();Stage.el.append(cl);void cl.offsetWidth;b.classList.add('cm');Stage.solo(true);ms=150}
+else if(b.classList.contains('cm')){b.classList.remove('cm');Stage.solo(false);ms=480;wskaz();teraz()}};
+const najbl=v=>{let m=0;for(let i=1;i<D.length;i++)if(Math.abs(D[i].s-v)<Math.abs(D[m].s-v))m=i;return m};
+const idz=i=>{ustaw(i);opis(i);podpisy()};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('#cen');if(!c||!e.isPrimary||e.button||d)return;clearTimeout(zam);teraz();const i=gdzie();if(D.length<2)return;d={id:e.pointerId,x:e.clientX,y:e.clientY,i,c,tor:!!e.target.closest('.cr'),na:!!e.target.closest('.cg'),on:false}});
+addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;let dx=e.clientX-d.x;
+if(!d.on){if(Math.abs(dx)<5)return;d.on=true;c0();if(!d.na){dx=0;d.x=e.clientX}try{d.c.setPointerCapture(d.id)}catch{}}
+const x=clamp(d.x0+dx*(dx>0?d.gp:d.gl),PAD,W-PAD),i=najbl(V(x));galka(x);if(i!==d.i){d.i=i;idz(i);if(e.pointerType==='touch')navigator.vibrate?.(4)}});
+// palec przy krawędzi ekranu to koniec linijki, nawet jeśli zaczął daleko od gałki
+const c0=()=>{clearTimeout(zam);const r=d.c.querySelector('.cr').getBoundingClientRect(),f=d.x-r.left;tryb(1);linijka();d.x0=d.tor&&!d.na?clamp(f,PAD,W-PAD):X(D[d.i].s);d.gp=clamp((W-PAD-d.x0)/Math.max(20,W-14-f),1,4);d.gl=clamp((d.x0-PAD)/Math.max(20,f-14),1,4);galka(d.x0);learnt()};
+const pusc=e=>{if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.on){
+// zwykłe stuknięcie: w linijkę przeskakuje, w cenę pokazuje na chwilę, że można ją przesunąć
+if(e.type==='pointerup'&&g.tor){const r=g.c.querySelector('.cr').getBoundingClientRect(),i=najbl(V(clamp(e.clientX-r.left,PAD,W-PAD)));koniec=Date.now();if(i!==g.i){idz(i);galka(X(D[i].s),true)}zam=setTimeout(()=>tryb(0),900)}
+else if(e.type==='pointerup'&&e.target.closest?.('.cz')&&!wide.matches){tryb(1);linijka();galka(X(D[g.i].s));zam=setTimeout(()=>tryb(0),1900)}else zam=setTimeout(()=>tryb(0),900);return}
+koniec=Date.now();galka(X(D[g.i].s),true);zam=setTimeout(()=>tryb(0),e.type==='pointerup'?650:0)};
+addEventListener('pointerup',pusc);addEventListener('pointercancel',pusc);addEventListener('blur',()=>{if(d)pusc({pointerId:d.id,type:'pointercancel'})});
+document.addEventListener('keydown',e=>{if(!e.target.closest?.('#cen .cz'))return;const n=D.length,i=gdzie(),j={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,PageUp:i+4,PageDown:i-4,Home:0,End:n-1}[e.key];if(j==null||n<2)return;e.preventDefault();e.stopPropagation();skok(clamp(j,0,D.length-1))},true);
+const skok=i=>{ustaw(i);wskaz();opis(gdzie());if($('.bld.cm'))podpisy();const c=$('#cen .cr');if(c&&W)galka(X(D[gdzie()].s),true);learnt()};
+// kto jeszcze nie próbował, zobaczy raz, że cena się rusza
+let raz=0;const learnt=()=>{raz=9;if(!ls('cena',0))put('cena',1);$('#cen')?.classList.remove('hint')};
+const podpowiedz=()=>{if(raz||calm.matches||ls('cena',0)||!ls('umie',0))return;raz=1;setTimeout(()=>{const c=$('#cen');if(raz!==1||!c||d||D.length<2||!inView(c))return raz===1&&(raz=0);c.classList.add('hint');setTimeout(()=>c.classList.remove('hint'),1700)},1600)};
+addEventListener('resize',()=>{const c=$('#cen .cr');if(c&&!d){c._s='';sync()}});
+const CH={l:'M20 7L11 16L20 25',r:'M12 7L21 16L12 25'};
+return{html:()=>`<div class="cen" id="cen"><button class="ct" data-a="cena" data-v="-1">${ln(CH.l)}<span>Taniej</span></button><div class="cz"><p class="tot" id="tot">${zl(total())}</p></div><button class="ct r" data-a="cena" data-v="1"><span>Drożej</span>${ln(CH.r)}</button><div class="cr" aria-hidden="true"><svg></svg><i class="cg">${ln('M12.500 9L5.500 16L12.500 23M19.500 9L26.500 16L19.500 23')}</i></div></div>`,
+krok(v){if(Date.now()-koniec<350)return;const i=gdzie(),j=clamp(i+v,0,D.length-1);if(j!==i){skok(j);navigator.vibrate?.(5)}},
+sync(){sync();podpowiedz()},teraz,leave(){clearTimeout(zam);d=null;ms=480;last=null;Stage.solo(false);cl.remove()},get ms(){return ms},
+// rzeczy z sąsiednich szczebli: karuzela rysuje je na zapas
+blisko(){if(D.length<2)return[];const i=D.findIndex(z=>z.k===klucz(worn())),o=new Set;if(i<0)return[];for(let d=1;d<8;d++)for(const s of [1,-1])for(const p of D[i+s*d]?.l||[])o.add(p);return[...o]},get on(){return!!d?.on},drabina(){const i=gdzie();return{i,D:D.map(z=>({s:z.s,l:z.l.map(p=>p.id),g:zgrzyt(z.l)}))}}}})();
 
 const sizeOf=p=>{const z=Object.keys(p.st).filter(s=>p.st[s]>0);return z.includes(S.size[p.id])?S.size[p.id]:z.length===1&&z[0]==='uni'?'uni':[S.prof[p.cat==='Buty'?'buty':p.k==='bottom'?'dol':'gora']].find(x=>z.includes(x))||''};
 const zn=s=>s==='uni'?'uniwersalny':s;
@@ -806,7 +909,7 @@ let cur=null;const pos={};
 const TAB={sklep:0,lista:0,produkt:0,marki:0,zestaw:1,stylizacja:1,dzien:1,ulubione:2,koszyk:3,dane:3,podsumowanie:3,dziekujemy:3},MAIN=['sklep','zestaw','ulubione','koszyk','konto'];
 const render=()=>{const a=document.activeElement,f=a?.dataset,k=f?.a?`[data-a="${f.a}"]`+(f.v?`[data-v="${CSS.escape(f.v)}"]`:''):a?.id&&a.id!=='q'?'#'+a.id:'',sc=[...$$('#app .chips,#app .slide,#app .occs')].map(x=>x.scrollLeft);
 const c=$('#cats'),h=['Nowości',...CAT.filter(c=>S.g==='ona'||c!=='Sukienki'),'Wyprzedaż'].map(c=>`<button data-a="cat" data-v="${c}">${c}</button>`).join('');if(c._h!==h){c._h=h;c.innerHTML=h}
-$('#app').innerHTML=V[S.view]();document.body.dataset.v=S.view;if($('#tot')&&$('#ctl'))shownP=total();dirty=false;setSync();paint();Stage.mount();if(S.view==='stylizacja')mirMount();if(S.view==='dzien')Noc.mount();else Noc.leave();const sn=[...$$('#app .chips,#app .slide,#app .occs')];if(sn.length===sc.length)sn.forEach((x,i)=>x.scrollLeft=sc[i]);if(k&&k!=='#app')$('#app '+k)?.focus({preventScroll:true});
+$('#app').innerHTML=V[S.view]();document.body.dataset.v=S.view;if($('#tot')&&$('#ctl'))shownP=total();dirty=false;setSync();paint();Stage.mount();if($('#cen'))Cena.sync();else Cena.leave();if(S.view==='stylizacja')mirMount();if(S.view==='dzien')Noc.mount();else Noc.leave();const sn=[...$$('#app .chips,#app .slide,#app .occs')];if(sn.length===sc.length)sn.forEach((x,i)=>x.scrollLeft=sc[i]);if(k&&k!=='#app')$('#app '+k)?.focus({preventScroll:true});
 bars();if($('#q')!==document.activeElement)$('#q').value=S.q;put('cart',S.cart);put('fav',S.fav);keepSet()};
 // górny i dolny pasek zostają na miejscu, przesuwają się na nich tylko znaczniki
 const bars=()=>{const n=cartN()||'',i=TAB[S.view]??4;$$('.cnt').forEach(x=>{if(x.textContent!==String(n))x.textContent=n});$('#bar').style.setProperty('--i',i);$$('#bar button').forEach((b,j)=>b.classList.toggle('on',i===j));
@@ -871,7 +974,7 @@ const mailTo=async(p,b,t)=>{const m=$('#mail');if(!m.value.trim()||!m.checkValid
 let wait=null;const token=async()=>{if(!ses)return null;if(ses.e-Date.now()>60000)return ses.t;wait??=auth('token?grant_type=refresh_token',{refresh_token:ses.r}).then(keep).catch(e=>{if(e.status>=400&&e.status<500&&e.status!==429)keep(null)}).finally(()=>wait=null);await wait;return ses&&ses.e>Date.now()?ses.t:null};
 const db=async(p,o={})=>{const t=await token();if(!t)throw Error('Sesja wygasła. Zaloguj się ponownie.');return call('/rest/v1/'+p,{...o,headers:{apikey:KEY,authorization:'Bearer '+t,'content-type':'application/json'}})};
 const orders=async()=>{if(!ses||DEMO)return;try{OL=await db('orders?select=id,status,total,created_at,order_items(product_name,brand,size,quantity,unit_price)&order=id.desc&limit=50')}catch(e){OL=[];OL.err=e.message}if(S.view==='zamowienia')render()};
-const placeOrder=async()=>{if(DEMO){S.cart=[];S.done='demo';return go('dziekujemy')}const b=$('#po');b.disabled=true;b.textContent='Składam zamówienie';try{const n=await db('rpc/place_order',{method:'POST',body:JSON.stringify({p_items:S.cart.map(i=>({variant_id:by(i.id).vid[i.s],quantity:i.k})),...Object.fromEntries(FL.map(([k])=>['p_'+k,S.addr[k]]))})});S.cart.forEach(i=>{by(i.id).st[i.s]-=i.k});S.cart=[];S.done=n;OL=null;go('dziekujemy')}catch(e){if($('#msg'))$('#msg').textContent=e.message;if($('#po')){$('#po').disabled=false;$('#po').textContent='Spróbuj ponownie'}}};
+const placeOrder=async()=>{if(DEMO){S.cart=[];S.done='demo';return go('dziekujemy')}const b=$('#po');b.disabled=true;b.textContent='Składam zamówienie';try{const n=await db('rpc/place_order',{method:'POST',body:JSON.stringify({p_items:S.cart.map(i=>({variant_id:by(i.id).vid[i.s],quantity:i.k})),...Object.fromEntries(FL.map(([k])=>['p_'+k,S.addr[k]]))})});S.cart.forEach(i=>{by(i.id).st[i.s]-=i.k});stan++;S.cart=[];S.done=n;OL=null;go('dziekujemy')}catch(e){if($('#msg'))$('#msg').textContent=e.message;if($('#po')){$('#po').disabled=false;$('#po').textContent='Spróbuj ponownie'}}};
 
 // ---------- PRZYMIERZALNIA: TY W LUSTRZE ----------
 // Jeden ekran: na górze lustro z Twoim zdjęciem, pod nim ta sama szafa co przy układaniu zestawu.
@@ -1013,7 +1116,7 @@ const restore=k=>{const h=got(k);if(!h)return;if(S.g!==h.g||S.occ!==h.occ){S.g=h
 // Przesuwasz słońce, a razem z nim zmienia się pora dnia: sklep ciemnieje z bieli w czerń i zestaw do pracy zamienia się w wieczorowy.
 // Dni układają się same z produktów sklepu: jedna rzecz zostaje od rana do nocy, reszta się wymienia
 const Noc=(()=>{
-const NEU=['biały','czarny','szary','kremowy','beżowy','brązowy','granatowy'],A0=8,A1=23,OPIS=[[14.2,'Do pracy'],[18.1,'Na miasto'],[99,'Na kolację']];
+const A0=8,A1=23,OPIS=[[14.2,'Do pracy'],[18.1,'Na miasto'],[99,'Na kolację']];
 const lerp=(a,b,q)=>a+(b-a)*q,sm=(a,b,v)=>smooth((v-a)/(b-a)),is=(p,...o)=>o.some(k=>p.occ.includes(k));
 let t=A0,to=A0,raf=0,last=0,auto=null,pl=[],key='',ix={},el=null,cv,x,W=0,H=0,D=1,Z=0,slot={},hint=true,ptr=null,dark=null,lc=-1,seen=false,wait=0;
 const off=document.createElement('canvas'),y=off.getContext('2d'),LY=new Map,ro=new ResizeObserver(()=>size()),q=s=>el.querySelector(s);
@@ -1021,8 +1124,7 @@ const off=document.createElement('canvas'),y=off.getContext('2d'),LY=new Map,ro=
 // ----- układanie dnia z tego, co jest w sklepie -----
 // kolory: najwyżej jeden mocny na raz, wieczorem torebka w kolorze butów, a kolejne dni nie powtarzają tych samych rzeczy
 const plans=()=>{const k=S.g+P.length;if(key===k)return pl;key=k;const m=mine().filter(p=>is(p,'codzien','impreza','koncert')),used={},out=[];
-// które mocne kolory dobrze wyglądają razem
-const PAR=['różowy+bordowy','niebieski+czerwony','zielony+różowy','niebieski+różowy','niebieski+bordowy'],cost=(p,l)=>{const u=[...new Set([...l,p].map(a=>a.cn).filter(n=>!NEU.includes(n)))];return(u.length===2&&PAR.some(x=>u.every(c=>x.split('+').includes(c)))?.4:Math.max(0,u.length-1)*2.2)+(l.some(a=>a.cn===p.cn&&['bottom','top','dress'].includes(a.k)&&['top','outer'].includes(p.k))?.9:0)+(used[p.id]||0)*1.7};
+const cost=(p,l)=>{const u=[...new Set([...l,p].map(a=>a.cn).filter(n=>!NEU.includes(n)))];return(u.length===2&&PAR.some(x=>u.every(c=>x.split('+').includes(c)))?.4:Math.max(0,u.length-1)*2.2)+(l.some(a=>a.cn===p.cn&&['bottom','top','dress'].includes(a.k)&&['top','outer'].includes(p.k))?.9:0)+(used[p.id]||0)*1.7};
 const best=(k,l,f,b=()=>0)=>{let r=null,s=1e9;l=l.filter(Boolean);for(const p of m)if(p.k===k&&!l.includes(p)&&f(p)){const c=cost(p,l)-b(p);if(c<s){s=c;r=p}}return r};
 // wieczorem tło jest czarne, więc czarne buty i torebka mniej się opłacają
 const dk=p=>p.cn==='czarny'?1.1:p.cn==='granatowy'?.4:0;
@@ -1118,7 +1220,7 @@ x.font=f('650 22px');x.textAlign='left';x.fillStyle='#000';x.beginPath();x.round
 // która kategoria jest teraz na scenie
 const UP=['outer','mid','top','dress'],look=v=>{S.slot=v;if(UP.includes(v))S.up=v;else if(v==='bottom'&&(S.up==='dress'||S.up==='outer'&&S.inc.dress))S.up=['top','mid','outer'].find(k=>S.look[k])||S.up};
 // zmiana w miejscu: bez przerysowywania strony
-const again=how=>{if(inMir())return refit();if(!$('#ctl')||S.view==='stylizacja')return render();if(S.view==='zestaw'){cur=hashOf();history.replaceState(null,'','#'+cur)}Stage.change(how);ui()};
+const again=how=>{if(inMir())return refit();if(!$('#ctl')||S.view==='stylizacja')return render();if(S.view==='zestaw'&&cur!==hashOf()){cur=hashOf();history.replaceState(null,'','#'+cur)}Stage.change(how);ui()};
 const wear=id=>{const p=by(id);if(!fit(p,S.g))setG(p.g);if(!p.occ.includes(S.occ)){const o=p.occ.find(o=>OC[o]);if(o){S.occ=o;base()}}S.look[p.k]=id;inc(p.k,true);look(p.k)};
 const addCart=(p,s)=>{const i=S.cart.find(i=>i.id===p.id&&i.s===s);if(i)i.k=Math.min(i.k+1,p.st[s]);else S.cart.push({id:p.id,s,k:1})};
 const reset=()=>{S.F=F0();S.q=S.bp=S.t='';S.n=24};
@@ -1135,7 +1237,7 @@ install:async()=>{if(ask){const e=ask;ask=null;e.prompt();await e.userChoice.cat
 prod:(v,b)=>go('produkt',v,{src:pic1(b)}),tw:v=>{S.id=v;cur=hashOf();history.replaceState(null,'','#'+cur);vt('strona',()=>{render();paintNow()})},dnew:()=>Noc.next(),dnsee:()=>{Noc.take();A.see()},dnedit:()=>{Noc.take();go('zestaw')},dnadd:()=>{const n=Noc.now(),a=Noc.all();askSizes(n,l=>{l.forEach(p=>addCart(p,sizeOf(p)));put('cart',S.cart);bars();bump(goal('koszyk'));toast(l.length===a.length&&a.length>n.length?'Cały dzień jest w koszyku.':'Zestaw jest w koszyku.',['Zobacz koszyk','koszyk'])},a.length>n.length?[['Ten zestaw',n],['Cały dzień',a]]:null)},
 savset:()=>{const k=setKey(),i=S.sets.findIndex(z=>z.k===k),b=$('.sv');if(!k)return toast('Zestaw jest pusty.');if(i<0){S.sets=[{k,g:S.g,occ:S.occ,ids:worn().map(p=>p.id)},...S.sets].slice(0,40);navigator.vibrate?.(8);toast('Zestaw zapisany w ulubionych.',['Zobacz','ulubione'])}else{S.sets.splice(i,1);toast('Zestaw usunięty z ulubionych.')}put('sets',S.sets);b?.setAttribute('aria-pressed',i<0);b?.classList.toggle('pop',i<0)},setgo:v=>{const z=S.sets[+v];if(z){wearSet(z.ids,z.g,z.occ);go('zestaw')}},setdel:v=>{S.sets.splice(+v,1);put('sets',S.sets);vt('strona',()=>{render();paintNow()});toast('Zestaw usunięty z ulubionych.')},
 szp:(v,b)=>{const [id,s]=v.split('|');S.size[id]=s;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));keepSet();SZ.one?szDone():szBt()},szo:()=>szDone(),sztab:(v,b)=>{const g=b.parentElement;g.style.setProperty('--i',v);g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));szSet(SZ.tabs[+v][1]);szUp()},
-okaz:()=>drawer(),occ:v=>{const d=$('#dro');const spin=()=>{if(S.occ===v)return;S.occ=v;base();again('spin')};if(d?.open){d.close();setTimeout(spin,calm.matches?0:170)}else spin()},occgo:v=>{S.occ=v;base();go('zestaw')},step:v=>Stage.step(+v),
+okaz:()=>drawer(),occ:v=>{const d=$('#dro');const spin=()=>{if(S.occ===v)return;S.occ=v;base();again('spin')};if(d?.open){d.close();setTimeout(spin,calm.matches?0:170)}else spin()},occgo:v=>{S.occ=v;base();go('zestaw')},step:v=>Stage.step(+v),cena:v=>Cena.krok(+v),
 // ikona tylko pokazuje kategorię, do zestawu dodaje znaczek + albo przycisk Dodaj
 slot:v=>{look(v);again('cat')},inc:v=>{const on=!S.inc[v];inc(v,on);if(on)look(v);again('cat')},
 swap:v=>{const p=by(v);S.look[p.k]=v;inc(p.k,true);look(p.k);again('cat');if(inMir())toMir();const n=inMir()&&!AI.busy&&!got(keyOf());toast('Zamienione. Razem '+zl(total())+'.',n?['Pokaż na mnie','','dress']:null)},
@@ -1169,7 +1271,7 @@ addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({Marka:p.brand,Produkt:p.n,Kolor:p.cn,Dział:p.cat,Cena:zl(p.p)}))));
 
 // ---------- START ----------
-$('#info').textContent=DEMO?'Podgląd bez połączenia z bazą.':'Wersja 17. Połączono z bazą. Produkty: '+P.length+'.';
+$('#info').textContent=DEMO?'Podgląd bez połączenia z bazą.':'Wersja 18. Połączono z bazą. Produkty: '+P.length+'.';
 let back='';if(!DEMO){const q=new URLSearchParams(location.hash.slice(1)),e=q.get('error_code')||q.get('error')||new URLSearchParams(location.search).get('error_code');
 if(q.get('access_token')){history.replaceState(null,'',HOME()+'#konto');try{keep({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:q.get('expires_in'),user:await call('/auth/v1/user',{headers:{apikey:KEY,authorization:'Bearer '+q.get('access_token')}})});back=q.get('type')==='recovery'?'haslo':'ok'}catch{S.lerr='Nie udało się zalogować. Spróbuj jeszcze raz.'}}
 else{if(e){history.replaceState(null,'',HOME()+'#konto');S.lerr=ERR[e]||(e==='access_denied'?'Logowanie zostało przerwane. Spróbuj jeszcze raz.':'Nie udało się zalogować. Spróbuj jeszcze raz albo wybierz inny sposób.');back='zle'}await token()}
